@@ -35,6 +35,19 @@ export default function Home() {
       hoverGlow: 'group-hover:shadow-indigo-500/25 group-hover:border-indigo-400/60',
       type: 'turizm',
     },
+    {
+      id: 'kurulum-motoru',
+      title: 'MCF Kurulum & Güncelleme Motoru',
+      badge: 'MASAÜSTÜ YAZILIM ARACI',
+      description: 'Anahtar kelimeyle yazılım arama, tek tıkla kurulum ve mevcut uygulamaları hızlı güncelleme motoru.',
+      link: 'https://drive.google.com/file/d/1zhFx5asbIij0FezNWI91s_anT0tiJhv-/view?usp=sharing',
+      accent: 'from-teal-500 to-cyan-600',
+      badgeStyle: 'bg-teal-500/15 text-teal-300 border-teal-400/30',
+      hoverGlow: 'group-hover:shadow-teal-500/25 group-hover:border-teal-400/60',
+      actionText: 'Programı İndir / Aç',
+      external: true,
+      type: 'installer',
+    },
   ];
 
   return (
