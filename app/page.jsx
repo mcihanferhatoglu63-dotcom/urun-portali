@@ -59,7 +59,7 @@ export default function Home() {
       title: 'MCF Games Arcade Hub',
       badge: 'İNTERAKTİF OYUN VİTRİNİ',
       description: 'Tarayıcı ve mobil uyumlu arcade oyunlar; yüksek skor, hızlı başlangıç ve akıcı kontrol deneyimi.',
-      link: 'BURAYA_OYUNUN_GERCEK_URL_VEYA_DRIVE_LINKINI_YAZIN',
+      link: 'https://neon-orbit-ashy.vercel.app/',
       accent: 'from-amber-500 to-emerald-500',
       badgeStyle: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
       hoverGlow: 'group-hover:shadow-amber-500/25 group-hover:border-amber-400/60',
