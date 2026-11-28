@@ -41,3 +41,5 @@ yarn-error.log*
 next-env.d.ts
 "node_modules" 
 "node_modules" 
+web-scraping/dist/MCF_Fiyat_Takip.exe
+web-scraping/build/MCF_Fiyat_Takip/MCF_Fiyat_Takip.pkg
