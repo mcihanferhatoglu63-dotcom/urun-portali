@@ -11,6 +11,8 @@ export default function Home() {
       accent: 'from-emerald-500 to-teal-500',
       badgeStyle: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
       hoverGlow: 'group-hover:shadow-emerald-500/25 group-hover:border-emerald-400/60',
+      actionText: 'Site Paneline Git',
+      external: true,
       type: 'site',
     },
     {
@@ -22,6 +24,8 @@ export default function Home() {
       accent: 'from-cyan-500 to-blue-600',
       badgeStyle: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
       hoverGlow: 'group-hover:shadow-cyan-500/25 group-hover:border-cyan-400/60',
+      actionText: 'POS Ekranını Aç',
+      external: true,
       type: 'pos',
     },
     {
@@ -33,6 +37,8 @@ export default function Home() {
       accent: 'from-indigo-500 to-purple-600',
       badgeStyle: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
       hoverGlow: 'group-hover:shadow-indigo-500/25 group-hover:border-indigo-400/60',
+      actionText: 'Acente Hub’a Git',
+      external: false,
       type: 'turizm',
     },
     {
@@ -44,7 +50,7 @@ export default function Home() {
       accent: 'from-teal-500 to-cyan-600',
       badgeStyle: 'bg-teal-500/15 text-teal-300 border-teal-400/30',
       hoverGlow: 'group-hover:shadow-teal-500/25 group-hover:border-teal-400/60',
-      actionText: 'Programı İndir / Aç',
+      actionText: 'Kurulum Aracını İndir',
       external: true,
       type: 'installer',
     },
@@ -53,13 +59,26 @@ export default function Home() {
       title: 'MCF Games Arcade Hub',
       badge: 'İNTERAKTİF OYUN VİTRİNİ',
       description: 'Tarayıcı ve mobil uyumlu arcade oyunlar; yüksek skor, hızlı başlangıç ve akıcı kontrol deneyimi.',
-      link: 'https://neon-orbit-ashy.vercel.app/', // Kendi oyun bağlantınızla güncelleyebilirsiniz
+      link: 'https://mcf-games.vercel.app',
       accent: 'from-amber-500 to-emerald-500',
       badgeStyle: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
       hoverGlow: 'group-hover:shadow-amber-500/25 group-hover:border-amber-400/60',
       actionText: 'Oyuna Gir',
       external: true,
       type: 'game',
+    },
+    {
+      id: 'fiyat-takip',
+      title: 'MCF Fiyat Takip',
+      badge: 'FİYAT & DEĞİŞİM İZLEME',
+      description: 'Hedef ürün ve piyasa fiyatlarını takip etme, düşüş/artış değişimlerini görme ve hızlı kontrol paneli.',
+      link: 'https://mcf-fiyat-takip.vercel.app/',
+      accent: 'from-emerald-500 to-blue-600',
+      badgeStyle: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+      hoverGlow: 'group-hover:shadow-emerald-500/25 group-hover:border-emerald-400/60',
+      actionText: 'Fiyat Takibe Git',
+      external: true,
+      type: 'price',
     },
   ];
 
@@ -104,7 +123,7 @@ export default function Home() {
       <section className="max-w-5xl mx-auto text-center pt-14 sm:pt-20 pb-10 sm:pb-16 px-4 relative">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal-400/30 bg-teal-500/10 text-teal-300 text-xs font-bold mb-6 shadow-sm">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          Canlı Önizleme
+          Canlı Önizleme & Araçlar
         </div>
         <h1 className="text-3xl sm:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
           Yönetimi Kolaylaştıran <br className="hidden sm:block" />
@@ -121,8 +140,8 @@ export default function Home() {
             <a
               key={project.id}
               href={project.link}
-              target={project.type === 'turizm' ? '_self' : '_blank'}
-              rel={project.type === 'turizm' ? '' : 'noopener noreferrer'}
+              target={project.external ? '_blank' : '_self'}
+              rel={project.external ? 'noopener noreferrer' : ''}
               className={`group relative rounded-3xl border border-teal-900/50 bg-[#0a2327]/60 p-6 transition-all duration-500 hover:-translate-y-2 backdrop-blur-2xl shadow-2xl shadow-black/40 ${project.hoverGlow} flex flex-col justify-between overflow-hidden`}
             >
               {/* Kart İçi Kuzey Işıkları Parlaması */}
@@ -134,7 +153,7 @@ export default function Home() {
                     {project.badge}
                   </span>
                   <span className="text-xs font-bold text-teal-300/80 group-hover:text-cyan-300 transition-colors flex items-center gap-1 shrink-0">
-                    Canlı Modül
+                    {project.type === 'installer' ? 'İndir' : 'Canlı Modül'}
                     <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -149,7 +168,7 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* DASHBOARD PENCERESİ */}
+              {/* HER KARTA ÖZGÜ ÖNİZLEME PENCERESİ */}
               <div className="relative w-full h-64 rounded-2xl bg-[#06181b]/80 border border-teal-900/60 p-4 overflow-hidden group-hover:border-teal-500/40 transition-all shadow-inner">
                 
                 <div className="flex items-center justify-between pb-3 border-b border-teal-900/60">
@@ -160,15 +179,21 @@ export default function Home() {
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                     </div>
                     <span className="text-[10px] text-teal-300/80 font-mono font-semibold pl-1 truncate">
-                      {project.type === 'site' ? 'site-admin-v2.0' : project.type === 'pos' ? 'pos-terminal-v3.1' : 'turizm-b2b-hub-v1.0'}
+                      {project.type === 'site' && 'site-admin-v2.0'}
+                      {project.type === 'pos' && 'pos-terminal-v3.1'}
+                      {project.type === 'turizm' && 'turizm-b2b-hub-v1.0'}
+                      {project.type === 'installer' && 'mcf-setup-engine-v1.0'}
+                      {project.type === 'game' && 'mcf-games-hub-v1.0'}
+                      {project.type === 'price' && 'mcf-fiyat-takip-v1.0'}
                     </span>
                   </div>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold border border-emerald-500/30 shrink-0">
-                    ONLINE
+                    {project.type === 'installer' ? 'EXE' : 'ONLINE'}
                   </span>
                 </div>
 
-                {project.type === 'site' ? (
+                {/* 1. KART: SİTE YÖNETİMİ */}
+                {project.type === 'site' && (
                   <div className="pt-4 grid grid-cols-3 gap-2.5 h-full">
                     <div className="col-span-1 space-y-2">
                       <div className="text-[9px] font-mono text-teal-300/80 uppercase font-bold">Blok / Daire</div>
@@ -203,7 +228,10 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                ) : project.type === 'pos' ? (
+                )}
+
+                {/* 2. KART: POS ADİSYON */}
+                {project.type === 'pos' && (
                   <div className="pt-4 grid grid-cols-3 gap-2.5 h-full">
                     <div className="col-span-2 space-y-2">
                       <div className="text-[9px] font-mono text-teal-300/80 uppercase font-bold">Masa Düzeni</div>
@@ -241,7 +269,10 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                ) : (
+                )}
+
+                {/* 3. KART: MCF TURİZM & ACENTE */}
+                {project.type === 'turizm' && (
                   <div className="pt-4 space-y-2.5 h-full">
                     <div className="space-y-1.5">
                       <div className="text-[9px] font-mono text-indigo-300 uppercase font-bold">Kontenjan Durumu</div>
@@ -265,10 +296,98 @@ export default function Home() {
                   </div>
                 )}
 
-                <div className="absolute inset-0 bg-[#071d20]/90 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className={`px-6 py-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r ${project.accent} shadow-2xl shadow-black/50 transform group-hover:scale-105 transition-transform flex items-center gap-2 border border-white/20`}>
-                    Modüle Git
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {/* 4. KART: MCF KURULUM & GÜNCELLEME MOTORU */}
+                {project.type === 'installer' && (
+                  <div className="pt-3.5 space-y-2 h-full font-mono">
+                    <div className="px-2.5 py-1.5 rounded-lg bg-[#0a2327] border border-teal-800/80 text-[9px] text-teal-200 flex items-center justify-between">
+                      <span>🔍 Ara: AnyDesk, TeamViewer</span>
+                      <span className="text-emerald-400 text-[8px]">24 Paket</span>
+                    </div>
+                    <div className="space-y-1.5 text-[9px]">
+                      <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-between">
+                        <span className="text-emerald-200 font-bold">AnyDesk</span>
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[8px]">Kuruldu ✓</span>
+                      </div>
+                      <div className="p-2 rounded-lg bg-[#0a2327] border border-teal-900/60 flex items-center justify-between">
+                        <span className="text-slate-300">TeamViewer</span>
+                        <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[8px]">Güncelle</span>
+                      </div>
+                      <div className="p-2 rounded-lg bg-[#0a2327] border border-teal-900/60 flex items-center justify-between">
+                        <span className="text-slate-300">Sessiz Kurulum</span>
+                        <span className="text-teal-300 text-[8px] font-bold">Tek Tık</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 5. KART: MCF GAMES ARCADE HUB */}
+                {project.type === 'game' && (
+                  <div className="pt-3.5 grid grid-cols-3 gap-2 h-full font-mono">
+                    <div className="col-span-2 space-y-1.5">
+                      <div className="text-[9px] text-amber-300/90 uppercase font-bold">Oyun Seçkisi</div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <div className="p-2 rounded-lg bg-amber-500/15 border border-amber-400/35 text-center text-[9px] text-amber-200 font-bold">
+                          Flying Fish <span className="block text-[7px] font-normal text-slate-300">60 FPS</span>
+                        </div>
+                        <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-center text-[9px] text-emerald-200 font-bold">
+                          Arcade #2 <span className="block text-[7px] font-normal text-slate-300">Aktif</span>
+                        </div>
+                        <div className="p-2 rounded-lg bg-[#0a2327] border border-teal-900/60 text-center text-[9px] text-slate-300">
+                          Arcade #3 <span className="block text-[7px] text-teal-300/70">Web & Mobil</span>
+                        </div>
+                        <div className="p-2 rounded-lg bg-[#0a2327] border border-teal-900/60 text-center text-[9px] text-slate-300">
+                          Arcade #4 <span className="block text-[7px] text-teal-300/70">Yeni</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="col-span-1 space-y-1.5">
+                      <div className="text-[9px] text-amber-300/90 uppercase font-bold">Skor</div>
+                      <div className="p-2 rounded-lg bg-[#0a2327] border border-teal-900/80 text-[8px] space-y-1.5">
+                        <div className="text-slate-300">Rekor: <span className="text-amber-300 font-bold">4.820</span></div>
+                        <div className="text-slate-300">Can: <span className="text-rose-400 font-bold">3 ♥</span></div>
+                        <div className="border-t border-teal-900 pt-1 text-[7px] text-emerald-300 font-bold">
+                          Dokunmatik
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 6. KART: MCF FİYAT TAKİP */}
+                {project.type === 'price' && (
+                  <div className="pt-3.5 space-y-2 h-full font-mono">
+                    <div className="flex items-center justify-between text-[9px] text-emerald-300/90 uppercase font-bold">
+                      <span>Takip Listesi</span>
+                      <span className="text-cyan-300">Canlı İzleme</span>
+                    </div>
+                    <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-between text-[9px]">
+                      <div>
+                        <div className="text-white font-bold">Ürün #01</div>
+                        <div className="text-[7px] text-emerald-300">Hedef Altında</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-emerald-300 font-bold">₺1.450</div>
+                        <div className="text-[7px] text-emerald-400">▼ %12</div>
+                      </div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-[#0a2327] border border-teal-900/60 flex items-center justify-between text-[9px]">
+                      <div>
+                        <div className="text-slate-200 font-bold">Ürün #02</div>
+                        <div className="text-[7px] text-slate-400">Sabit İzleniyor</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-cyan-300 font-bold">₺890</div>
+                        <div className="text-[7px] text-cyan-400">● %0</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="absolute inset-0 bg-[#071d20]/90 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+                  <span className={`px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r ${project.accent} shadow-2xl shadow-black/50 transform group-hover:scale-105 transition-transform flex items-center gap-2 border border-white/20`}>
+                    {project.actionText}
+                    <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </span>
